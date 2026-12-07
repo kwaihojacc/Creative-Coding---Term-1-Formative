@@ -1,0 +1,2 @@
+:root{color-scheme:dark;--black:#000;--surface:#101010;--line:#383838;--ink:#e8e6e1;--muted:#969696;--crimson:#c81032;--serif:"Bodoni MT",Didot,"Times New Roman",serif;--sans:Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono",Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--black);color:var(--ink);font:14px/1.4 var(--sans)}button,input,select{font:inherit;color:inherit}button,a,input,select{border-radius:0}button{cursor:pointer}a{color:inherit} :focus-visible{outline:2px solid var(--ink);outline-offset:3px}

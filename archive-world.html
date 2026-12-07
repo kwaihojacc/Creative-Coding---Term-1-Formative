@@ -1,0 +1,91 @@
+<div class="viz-carousel" aria-label="Ars Electronica virtual gallery concepts">
+  <section data-variant="Orbit" aria-label="Orbit: an open archive landscape">
+    <style>
+      #orbit-mock { --night:#050507; --deep:#0b0b10; --ink:#f4f1ff; --quiet:#aaa8bf; --line:rgba(205,194,255,.2); --pink:#ff4fc8; --violet:#9a62ff; --cyan:#55e8ff; color:var(--ink); font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--night); overflow:hidden; min-height:690px; position:relative; isolation:isolate; }
+      #orbit-mock * { box-sizing:border-box; }
+      #orbit-mock .scene { min-height:690px; position:relative; background:radial-gradient(ellipse at 50% 48%,rgba(34,29,48,.10),transparent 38%),radial-gradient(ellipse at 78% 12%,rgba(24,42,48,.035),transparent 33%),linear-gradient(155deg,#080809,#050506 58%); }
+      #orbit-mock .top { position:absolute; inset:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:23px clamp(20px,4vw,54px); border-bottom:1px solid rgba(210,202,255,.11); z-index:4; }
+      #orbit-mock .brand { font-size:12px; letter-spacing:.17em; text-transform:uppercase; font-weight:600; }
+      #orbit-mock .brand span { color:var(--cyan); }
+      #orbit-mock .topnav { display:flex; gap:22px; color:var(--quiet); font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+      #orbit-mock .topnav b { color:var(--ink); font-weight:500; }
+      #orbit-mock .sound { border:1px solid var(--line); padding:8px 12px; color:var(--ink); font:inherit; background:rgba(15,15,30,.7); }
+      #orbit-mock .intro { position:absolute; left:clamp(22px,6vw,88px); top:18%; width:min(340px,38%); z-index:3; }
+      #orbit-mock .kicker { font-size:10px; color:var(--cyan); text-transform:uppercase; letter-spacing:.2em; }
+      #orbit-mock h1 { font-size:clamp(38px,5.6vw,70px); line-height:.94; letter-spacing:-.06em; font-weight:500; margin:14px 0 16px; }
+      #orbit-mock .intro p { color:var(--quiet); max-width:310px; margin:0; }
+      #orbit-mock .enter { margin-top:25px; border:0; padding:12px 16px; background:linear-gradient(100deg,var(--pink),var(--violet) 57%,var(--cyan)); color:#100d1d; font:600 12px/1 Inter,system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+      #orbit-mock .portal { position:absolute; left:50%; top:48%; width:min(43vw,490px); aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(ellipse at 50% 50%,rgba(8,8,16,.97) 49%,rgba(16,10,38,.85) 57%,rgba(24,10,52,.55) 62%,transparent 70%); filter:drop-shadow(0 0 34px rgba(181,57,255,.12)); }
+      #orbit-mock .portal:before { content:""; position:absolute; inset:13%; border-radius:50%; border:2px solid transparent; border-bottom-color:var(--pink); border-left-color:var(--violet); transform:rotate(-31deg); filter:drop-shadow(0 0 9px var(--pink)) drop-shadow(0 0 23px rgba(104,97,255,.75)); }
+      #orbit-mock .portal:after { content:""; position:absolute; inset:18%; border-radius:50%; border:1px solid transparent; border-top-color:rgba(85,232,255,.9); transform:rotate(21deg); filter:drop-shadow(0 0 10px var(--cyan)); }
+      #orbit-mock .orbit-label { position:absolute; left:50%; top:49%; transform:translate(-50%,-50%); text-align:center; color:#e9e5ff; font-size:10px; letter-spacing:.2em; text-transform:uppercase; }
+      #orbit-mock .orbit-label strong { display:block; margin-top:8px; font-size:17px; letter-spacing:.07em; font-weight:500; }
+      #orbit-mock .work { position:absolute; width:150px; z-index:2; text-align:left; }
+      #orbit-mock .thumb { height:92px; margin-bottom:9px; position:relative; overflow:hidden; background:linear-gradient(140deg,#29142f,#71435f 46%,#151a36); box-shadow:0 7px 30px rgba(0,0,0,.35); }
+      #orbit-mock .thumb:before { content:""; position:absolute; width:72px; height:72px; border-radius:50%; top:8px; left:40px; background:radial-gradient(circle at 40% 35%,#f2aece,#bb55aa 36%,#25214b 72%); filter:blur(1px); }
+      #orbit-mock .work.w2 .thumb { background:linear-gradient(135deg,#101d35,#246078 50%,#17112e); }
+      #orbit-mock .work.w2 .thumb:before { border-radius:0; width:110px; height:48px; top:22px; left:20px; transform:skew(-22deg); background:linear-gradient(90deg,#4be7f2,#7861ff,#d34bca); }
+      #orbit-mock .work.w3 .thumb { background:linear-gradient(145deg,#28152c,#9a3d77 60%,#171429); }
+      #orbit-mock .work.w3 .thumb:before { width:42px; height:75px; left:57px; top:7px; border-radius:45% 45% 16% 16%; background:linear-gradient(#d7cbf1,#6654a4 48%,#ec64ba); }
+      #orbit-mock .work h2 { font-size:12px; line-height:1.2; font-weight:500; margin:0 0 3px; }
+      #orbit-mock .work p { font-size:10px; color:var(--quiet); margin:0; }
+      #orbit-mock .w1 { left:56%; top:18%; } #orbit-mock .w2 { right:8%; top:55%; } #orbit-mock .w3 { left:32%; bottom:11%; }
+      #orbit-mock .search { position:absolute; right:clamp(20px,4vw,54px); top:18%; width:min(285px,29%); z-index:3; }
+      #orbit-mock .search label { display:block; color:var(--quiet); font-size:10px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+      #orbit-mock .search input { width:100%; padding:11px 12px; border:1px solid var(--line); background:rgba(9,9,20,.76); color:var(--ink); font:inherit; outline-color:var(--cyan); }
+      #orbit-mock .filters { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:11px; color:var(--quiet); font-size:11px; }
+      #orbit-mock .years { color:var(--ink); border-bottom:1px solid var(--violet); padding-bottom:3px; }
+      #orbit-mock .hint { position:absolute; left:clamp(22px,4vw,54px); bottom:27px; color:var(--quiet); font-size:10px; letter-spacing:.1em; text-transform:uppercase; }
+      #orbit-mock .count { position:absolute; right:clamp(20px,4vw,54px); bottom:27px; color:var(--quiet); font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+      #orbit-mock button,#orbit-mock input { cursor:default; }
+      @media(max-width:700px){ #orbit-mock,#orbit-mock .scene{min-height:780px} #orbit-mock .top{padding:17px 18px} #orbit-mock .topnav{display:none} #orbit-mock .intro{top:15%;left:22px;width:56%} #orbit-mock .intro p{font-size:12px} #orbit-mock .search{top:auto;bottom:82px;left:22px;right:22px;width:auto} #orbit-mock .portal{width:min(72vw,400px);top:49%} #orbit-mock .w1{left:auto;right:7%;top:34%;width:112px} #orbit-mock .w2{right:5%;top:56%;width:108px} #orbit-mock .w3{left:9%;bottom:24%;width:108px} #orbit-mock .thumb{height:66px} #orbit-mock .w1 .thumb:before,#orbit-mock .w2 .thumb:before,#orbit-mock .w3 .thumb:before{transform:scale(.7)} #orbit-mock .work h2{font-size:10px} #orbit-mock .work p{font-size:9px} #orbit-mock .hint{left:22px;bottom:18px} #orbit-mock .count{right:22px;bottom:18px} }
+    </style>
+    <div id="orbit-mock">
+      <div class="scene">
+        <header class="top"><div class="brand">Prix Ars <span>Electronica</span></div><nav class="topnav" aria-label="Gallery navigation"><b>Explore</b><span>Map</span><span>About</span></nav><button class="sound" type="button" aria-label="Sound is off">◌ Sound off</button></header>
+        <div class="intro"><div class="kicker">A living archive · 2020—2026</div><h1>Enter the<br>archive.</h1><p>Follow a signal through works, ideas, and images from Prix Ars Electronica.</p><button class="enter" type="button">Begin exploring&nbsp; ↗</button></div>
+        <div class="portal" aria-hidden="true"><div class="orbit-label">Open archive<strong>436 images · 40 films</strong></div></div>
+        <article class="work w1"><div class="thumb" role="img" aria-label="Artwork preview"></div><h2>Work title appears here</h2><p>Artist · 2024</p></article>
+        <article class="work w2"><div class="thumb" role="img" aria-label="Artwork preview"></div><h2>Another work</h2><p>Artist · 2022</p></article>
+        <article class="work w3"><div class="thumb" role="img" aria-label="Artwork preview"></div><h2>Selected signal</h2><p>Artist · 2025</p></article>
+        <div class="search"><label for="orbit-search">Search the archive</label><input id="orbit-search" type="search" placeholder="Try a feeling, image, or idea"><div class="filters"><span class="years">2020 — 2026⌄</span><span>Images + films</span></div></div>
+        <div class="hint">Drag to look around&nbsp; · &nbsp;Select a work to enter</div><div class="count">01 / 436</div>
+      </div>
+    </div>
+  </section>
+  <section data-variant="Passage" aria-label="Passage: a sequence of virtual exhibition rooms" hidden>
+    <style>
+      #passage-mock { --night:#050507; --ink:#f4f1ff; --quiet:#aaa8bf; --pink:#ff4fc8; --violet:#9a62ff; --cyan:#55e8ff; color:var(--ink); font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--night); min-height:690px; overflow:hidden; }
+      #passage-mock * { box-sizing:border-box; }
+      #passage-mock .scene { min-height:690px; position:relative; padding:0 clamp(22px,5vw,65px); background:radial-gradient(ellipse at 54% 50%,rgba(34,29,48,.09),transparent 43%),linear-gradient(110deg,#070708,#0a0a0d 49%,#050506); }
+      #passage-mock .top { height:70px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(205,194,255,.18); font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+      #passage-mock .top b { font-weight:600; } #passage-mock .top span { color:var(--cyan); }
+      #passage-mock .map { color:var(--quiet); }
+      #passage-mock .room { height:455px; position:relative; margin-top:42px; perspective:850px; }
+      #passage-mock .floor { position:absolute; left:5%; right:5%; bottom:4%; height:39%; transform:rotateX(68deg); transform-origin:bottom; background:linear-gradient(90deg,transparent,rgba(34,34,47,.10),rgba(45,29,48,.07),transparent); border-top:1px solid rgba(112,202,255,.28); }
+      #passage-mock .wall { position:absolute; top:4%; bottom:20%; width:17%; background:linear-gradient(155deg,rgba(11,11,16,.78),rgba(7,7,10,.46)); border:1px solid rgba(178,153,255,.24); transform:skewY(-7deg); box-shadow:0 0 35px rgba(106,74,220,.05); }
+      #passage-mock .left { left:8%; } #passage-mock .right { right:8%; transform:skewY(7deg); }
+      #passage-mock .art { position:absolute; inset:16% 12%; background:radial-gradient(circle at 45% 40%,#f3a9dc,#b14c9b 23%,#433d8c 47%,#14223c 72%); box-shadow:0 0 25px rgba(255,79,200,.36); }
+      #passage-mock .right .art { background:linear-gradient(145deg,#55e8ff,#4f5ddd 44%,#17132a 45%,#ff4fc8); }
+      #passage-mock .center { position:absolute; left:30%; right:30%; top:12%; height:67%; display:grid; place-items:center; text-align:center; background:radial-gradient(ellipse,rgba(12,12,28,.88),rgba(12,12,28,.12) 68%,transparent 72%); }
+      #passage-mock h1 { font-size:clamp(34px,5vw,62px); line-height:.96; letter-spacing:-.055em; font-weight:500; margin:0 0 12px; }
+      #passage-mock .center p { max-width:340px; color:var(--quiet); font-size:12px; margin:0 auto; }
+      #passage-mock .caption { position:absolute; bottom:-4%; left:0; width:100%; display:flex; align-items:end; justify-content:space-between; gap:20px; }
+      #passage-mock .caption strong { display:block; font-size:12px; font-weight:500; }
+      #passage-mock .caption small { color:var(--quiet); font-size:10px; }
+      #passage-mock .caption button { color:var(--ink); border:1px solid rgba(205,194,255,.3); background:rgba(9,9,20,.55); padding:10px 13px; font:inherit; }
+      #passage-mock .bottom { display:flex; align-items:center; gap:12px; color:var(--quiet); font-size:10px; letter-spacing:.11em; text-transform:uppercase; }
+      #passage-mock .track { height:1px; background:linear-gradient(90deg,var(--pink),var(--violet),rgba(180,170,230,.25)); flex:1; }
+      @media(max-width:700px){ #passage-mock,#passage-mock .scene{min-height:780px} #passage-mock .scene{padding:0 20px} #passage-mock .top{height:62px} #passage-mock .map{display:none} #passage-mock .room{height:490px;margin-top:56px} #passage-mock .wall{width:25%;top:12%;bottom:24%} #passage-mock .left{left:0} #passage-mock .right{right:0} #passage-mock .center{left:17%;right:17%;top:19%} #passage-mock .caption{bottom:-9%;align-items:start;flex-direction:column} #passage-mock .bottom{margin-top:26px} }
+    </style>
+    <div id="passage-mock"><div class="scene">
+      <header class="top"><b>Prix Ars <span>Electronica</span></b><span class="map">Room 01 &nbsp; / &nbsp; Signal field &nbsp; / &nbsp; 06</span><span>Menu&nbsp; +</span></header>
+      <div class="room" role="img" aria-label="A virtual exhibition room with artworks displayed on the side walls">
+        <div class="floor"></div><div class="wall left"><div class="art"></div></div><div class="wall right"><div class="art"></div></div>
+        <div class="center"><div><h1>Signal<br>field</h1><p>Move room to room. Follow visual connections between works across the archive.</p></div></div>
+        <div class="caption"><div><strong>Selected work · Artist name</strong><small>2024 &nbsp; · &nbsp; Open details</small></div><button type="button">Next room&nbsp; ↗</button></div>
+      </div>
+      <div class="bottom"><span>01</span><div class="track"></div><span>06 rooms</span><span>Map&nbsp; ⌖</span></div>
+    </div></div>
+  </section>
+</div>

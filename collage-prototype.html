@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>Prix Ars Electronica | Collage Canvas</title>
+<link rel="stylesheet" href="exhibition.css"><style>dialog{width:min(92vw,820px);max-width:none;max-height:88vh;padding:0;border:1px solid var(--line);background:#09090e;color:var(--ink);box-shadow:0 20px 100px #000}dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}.gallery-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}.gallery-head h2{margin:0;font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.gallery-head button,.gallery-save button,.gallery-card button{border:1px solid var(--line);background:#101017;padding:7px 10px;font-size:10px}.gallery-save{display:flex;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line)}.gallery-save input{flex:1;min-width:0;border:1px solid var(--line);background:#08080c;padding:8px 10px}.gallery-save button{border-color:rgba(85,232,255,.45);color:var(--cyan)}.gallery-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;padding:16px;overflow:auto;max-height:58vh}#gallery-message{margin:0;padding:0 18px 8px;color:var(--muted);font-size:12px}#gallery-message:empty{display:none}.gallery-card footer{flex-wrap:wrap}.gallery-save{flex-wrap:wrap}.gallery-list:empty::after{content:'No saved collages yet. Name this canvas above and save it to your gallery.';grid-column:1/-1;color:var(--muted);font-size:12px;padding:18px 4px}.gallery-card{min-width:0;border:1px solid var(--line);background:#0c0c12;padding:8px}.gallery-card img{width:100%;height:210px;display:block;object-fit:contain;background:#15151a}.gallery-card strong{display:block;margin-top:7px;font-size:11px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gallery-card time{display:block;color:var(--muted);font-size:9px;margin:3px 0 8px}.gallery-card footer{display:flex;gap:6px}.gallery-card button:hover,.gallery-head button:hover{border-color:var(--cyan);color:var(--cyan)}.gallery-card .delete-saved:hover{border-color:#ff7194;color:#ff9ab1}
+</style><link rel="stylesheet" href="compose.css"></head><body>
+<main class="instrument">
+<header class="mast"><div class="brandmark">PRIX ARS<br>ELECTRONICA</div><nav aria-label="Archive navigation"><a href="orbit-prototype.html">01 / Explore</a><span aria-current="page">02 / Compose ↗</span></nav></header>
+<section class="titleblock"><h1>COMPOSE</h1><p>Collage / Audio / Moving portrait</p></section>
+<div class="art-region"><section class="pair" aria-label="Collage and live interpretation">
+<div class="rail" role="group" aria-label="Composition tools"><button id="select-tool" type="button" aria-label="Select and move objects" title="Select and move objects" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l14 12-7 1-3 7z"/></svg></button><button type="button" id="duplicate" title="Duplicate selected object" aria-label="Duplicate selected object" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8z M5 16H3V3h12v2"/></svg></button><button type="button" id="back" title="Send selected object to back" aria-label="Send selected object to back" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l9-4 9 4-9 5z M3 11l9 5 9-5 M12 14v8m-3-3 3 3 3-3"/></svg></button><button type="button" id="front" title="Bring selected object forward" aria-label="Bring selected object forward" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16l9 5 9-5 M3 11l9 5 9-5 M12 11V2m-3 3 3-3 3 3"/></svg></button><button type="button" id="delete" title="Remove selected object" aria-label="Remove selected object" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16 M8 6V3h8v3 M6 6l1 15h10l1-15 M10 10v7m4-7v7"/></svg></button><button type="button" id="clear" title="Clear canvas" aria-label="Clear canvas" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14l10-11 8 7-10 11H9z M7 10l8 7 M12 21h9"/></svg></button><label title="Canvas background colour"><input id="background-color" type="color" value="#f6f4ef" aria-label="Canvas background colour"></label></div>
+<figure class="art" aria-label="Editable collage" title="Drag to move. Drag a corner to resize. Hold Shift to keep proportions."><div id="canvas" tabindex="-1" class="canvas" aria-label="180 by 230 millimetre collage canvas"><div id="empty" class="empty">Extract an object from an artwork in Orbit to begin.</div></div></figure><span class="bridge" aria-hidden="true">+</span>
+<figure class="art portrait" aria-label="Live moving portrait"><canvas id="td-visual" width="540" height="690" aria-label="Live visual generated from the collage in TouchDesigner"></canvas></figure>
+<aside class="signal"><strong id="signal-heading">Signal</strong><dl><dt>TD</dt><dd id="visual-status" role="status">Connecting</dd><dt>Audio</dt><dd id="audio-status">Stopped</dd><dt>Obj</dt><dd id="count">0 objects</dd><dt>Canvas</dt><dd>180 × 230 mm</dd></dl><button id="td-sync" class="export" aria-pressed="true">Disconnect TouchDesigner</button></aside></section></div>
+<div class="transport"><button id="sound-toggle" class="export" disabled>Play music</button><button id="export" title="Export print PNG at 300 ppi" class="export">Export PNG</button></div>
+<footer class="base"><span id="status" role="status"></span><button id="new-canvas" type="button">+ New canvas</button><button id="open-gallery">My gallery</button><button id="save-gallery" class="save-gallery" disabled>Save collage</button></footer></main>
+<dialog id="gallery-dialog"><div class="gallery-head"><h2>My gallery</h2><button id="close-gallery">Close</button></div><div class="gallery-save"><input id="gallery-name" maxlength="70" aria-label="Collage name" placeholder="Name this collage"><button id="save-current" type="button">Save current canvas</button><button id="save-copy" type="button" hidden>Save as copy</button></div><p id="gallery-message" role="status"></p><div id="gallery-list" class="gallery-list"></div></dialog>
+<script src="collage-store.js?v=gallery-update"></script><script>
+const canvas=document.querySelector('#canvas'),empty=document.querySelector('#empty'),status=document.querySelector('#status'),backgroundInput=document.querySelector('#background-color'),gallery=document.querySelector('#gallery-dialog'),galleryList=document.querySelector('#gallery-list');let pieces=[],selected=null,drag=null,resizeDrag=null,loading=false,galleryURLs=[],tdSyncEnabled=true,tdPublishTimer=null,canvasLoaded=false;
+function find(id){return pieces.find(p=>p.id===id)}function statusText(text){status.textContent=text}
+function samplePieceColor(image){const sample=document.createElement('canvas');sample.width=32;sample.height=32;const ctx=sample.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0,32,32);const pixels=ctx.getImageData(0,0,32,32).data;let r=0,g=0,b=0,a=0;for(let i=0;i<pixels.length;i+=4){const alpha=pixels[i+3]/255;r+=pixels[i]*alpha;g+=pixels[i+1]*alpha;b+=pixels[i+2]*alpha;a+=alpha}if(!a)return '#8be7e8';return '#'+[r/a,g/a,b/a].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('')}
+const paletteCanvas = document.createElement('canvas');
+paletteCanvas.width = 108;
+paletteCanvas.height = 138;
+const paletteContext = paletteCanvas.getContext('2d', {willReadFrequently: true});
+let lastPaletteKey = '';
+let lastPaletteColour = null;
+
+function dominantCanvasColour(pixels) {
+  const hueCount = 24;
+  const bins = Array.from({length: hueCount}, () => ({weight: 0, rgb: [0, 0, 0]}));
+  const neutral = [0, 0, 0];
+  let coverage = 0;
+
+  for (let i = 0; i < pixels.length; i += 4) {
+    const [r, g, b, opacity] = pixels.subarray(i, i + 4);
+    if (!opacity) continue;
+    const alpha = opacity / 255;
+    neutral[0] += r * alpha;
+    neutral[1] += g * alpha;
+    neutral[2] += b * alpha;
+    coverage += alpha;
+
+    const high = Math.max(r, g, b);
+    const chroma = high - Math.min(r, g, b);
+    if (chroma < 14 || chroma < high * 0.18) continue;
+    let hue;
+    if (high === r) hue = (g - b) / chroma;
+    else if (high === g) hue = 2 + (b - r) / chroma;
+    else hue = 4 + (r - g) / chroma;
+    const bin = bins[Math.floor(((hue + 6) % 6) * hueCount / 6)];
+    const weight = alpha * Math.min(1, chroma / 48);
+    bin.weight += weight;
+    bin.rgb[0] += r * weight;
+    bin.rgb[1] += g * weight;
+    bin.rgb[2] += b * weight;
+  }
+
+  let strongest = {weight: 0, rgb: neutral};
+  for (let i = 0; i < hueCount; i++) {
+    const neighbors = [-1, 0, 1].map(offset => bins[(i + offset + hueCount) % hueCount]);
+    const weight = neighbors.reduce((sum, bin) => sum + bin.weight, 0);
+    if (weight > strongest.weight) {
+      strongest = {weight, rgb: neutral.map((_, c) => neighbors.reduce((sum, bin) => sum + bin.rgb[c], 0))};
+    }
+  }
+
+  if (!coverage) return null;
+  const palette = strongest.weight >= coverage * 0.03 ? strongest : {weight: coverage, rgb: neutral};
+  return '#' + palette.rgb.map(value => Math.round(value / palette.weight).toString(16).padStart(2, '0')).join('');
+}
+
+function sampleComposedCanvasColour() {
+  const visible = pieces
+    .filter(piece => piece.image.complete && piece.image.naturalWidth)
+    .sort((a, b) => (a.z || 0) - (b.z || 0));
+  const key = JSON.stringify(visible.map(piece => [piece.image.src, piece.x, piece.y, piece.w, piece.h]));
+  if (key === lastPaletteKey) return lastPaletteColour;
+
+  const {width, height} = paletteCanvas;
+  paletteContext.clearRect(0, 0, width, height);
+  for (const piece of visible) {
+    paletteContext.drawImage(piece.image, piece.x * width / 180, piece.y * height / 230,
+      piece.w * width / 180, piece.h * height / 230);
+  }
+
+  lastPaletteColour = dominantCanvasColour(paletteContext.getImageData(0, 0, width, height).data);
+  lastPaletteKey = key;
+  return lastPaletteColour;
+}
+
+function sendTDState(){if(!tdSyncEnabled||!canvasLoaded||loading||pieces.some(p=>!p.color||!p.h))return;const particleColor=sampleComposedCanvasColour()||backgroundInput.value;const state={enabled:true,updated_at_ms:Date.now(),canvas:{width_mm:180,height_mm:230,background:backgroundInput.value},particle_color:particleColor,pieces:pieces.map(p=>({id:p.id,x:p.x,y:p.y,w:p.w,h:p.h,cx:p.x+p.w/2,cy:p.y+p.h/2,nx:(p.x+p.w/2)/180,ny:(p.y+p.h/2)/230,area:Math.min(1,p.w*p.h/(180*230)),z:p.z||0,color:p.color||'#8be7e8'})),music:{playing:false}};fetch('/api/td-state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(state)}).then(response=>{if(!response.ok)throw new Error()}).catch(()=>statusText('Composition sync failed. Check the gallery server on port 8765.'))}
+function queueTDState(){if(!tdSyncEnabled||tdPublishTimer!==null)return;tdPublishTimer=setTimeout(()=>{tdPublishTimer=null;sendTDState()},45)}
+
+function renderTools(){const has=!!find(selected);for(const id of ['duplicate','back','front','delete'])document.querySelector('#'+id).disabled=!has;document.querySelector('#clear').disabled=!pieces.length;document.querySelector('#save-gallery').disabled=!pieces.length;document.querySelector('#count').textContent=`${pieces.length} object${pieces.length===1?'':'s'}`;empty.hidden=pieces.length>0;for(const p of pieces)p.el.classList.toggle('selected',p.id===selected);updateSaveControls();updateMediaControls()}
+function layout(p){p.el.style.left=(p.x/180*100)+'%';p.el.style.top=(p.y/230*100)+'%';p.el.style.width=(p.w/180*100)+'%';p.el.style.height=(p.h/230*100)+'%';queueTDState()}function persist(p){return CollageStore.update(p.id,{x:p.x,y:p.y,w:p.w,h:p.h,z:p.z})}
+function keepPartVisible(p){const visibleX=Math.min(12,p.w*.2),visibleY=Math.min(12,p.h*.2);p.x=Math.max(-p.w+visibleX,Math.min(180-visibleX,p.x));p.y=Math.max(-p.h+visibleY,Math.min(230-visibleY,p.y))}
+function resizeFromHandle(p,corner,e){const d=resizeDrag;if(!d||d.piece!==p)return;const rect=canvas.getBoundingClientRect(),pointerX=(e.clientX-rect.left)*180/rect.width,pointerY=(e.clientY-rect.top)*230/rect.height,anchorX=corner.endsWith('w')?d.x+d.w:d.x,anchorY=corner.startsWith('n')?d.y+d.h:d.y,dirX=corner.endsWith('e')?1:-1,dirY=corner.startsWith('s')?1:-1,min=12;let w=Math.max(min,dirX*(pointerX-anchorX)),h=Math.max(min,dirY*(pointerY-anchorY));if(e.shiftKey){const ratio=d.h/d.w;const size=Math.max(min,Math.abs(w-d.w)>=Math.abs(h-d.h/ratio)?w:h/ratio);w=size;h=size*ratio}p.w=w;p.h=h;p.x=corner.endsWith('w')?anchorX-w:anchorX;p.y=corner.startsWith('n')?anchorY-h:anchorY;layout(p)}
+function addPiece(record){const p={...record};p.el=document.createElement('div');p.el.className='object';p.el.dataset.id=p.id;const image=document.createElement('img');image.alt=`Cutout from ${p.title||p.file}`;image.src=URL.createObjectURL(p.blob);p.el.append(image);p.image=image;for(const corner of ['nw','ne','sw','se']){const handle=document.createElement('button');handle.type='button';handle.className=`resize-handle ${corner}`;handle.setAttribute('aria-label',`Resize object from ${corner.toUpperCase()} corner`);handle.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();selected=p.id;renderTools();resizeDrag={piece:p,corner,x:p.x,y:p.y,w:p.w,h:p.h};canvas.setPointerCapture(e.pointerId)});p.el.append(handle)}image.onload=()=>{p.color=samplePieceColor(image);p.h=p.h||p.w*image.naturalHeight/image.naturalWidth;keepPartVisible(p);layout(p);persist(p);queueTDState()};p.el.addEventListener('pointerdown',e=>{if(e.target.closest('.resize-handle'))return;e.stopPropagation();selected=p.id;renderTools();drag={piece:p,x:e.clientX,y:e.clientY,ox:p.x,oy:p.y};p.el.setPointerCapture(e.pointerId)});p.el.addEventListener('pointermove',e=>{if(!drag||drag.piece!==p)return;const r=canvas.getBoundingClientRect(),factor=180/r.width;p.x=drag.ox+(e.clientX-drag.x)*factor;p.y=drag.oy+(e.clientY-drag.y)*factor;keepPartVisible(p);layout(p)});p.el.addEventListener('pointerup',()=>{if(drag?.piece===p){drag=null;persist(p)}});p.el.addEventListener('pointercancel',()=>{if(drag?.piece===p){drag=null;persist(p)}});pieces.push(p);canvas.append(p.el)}
+canvas.addEventListener('pointermove',e=>{if(resizeDrag)resizeFromHandle(resizeDrag.piece,resizeDrag.corner,e)});canvas.addEventListener('pointerup',()=>{if(resizeDrag){const p=resizeDrag.piece;resizeDrag=null;persist(p)}});canvas.addEventListener('pointercancel',()=>{if(resizeDrag){const p=resizeDrag.piece;resizeDrag=null;persist(p)}});
+async function load(){if(loading)return;loading=true;try{for(const p of pieces){URL.revokeObjectURL(p.image.src);p.el.remove()}pieces=[];selected=null;editingCollage=JSON.parse(localStorage.getItem(editingKey)||"null");backgroundInput.value=localStorage.getItem("ars-collage-background")||"#f6f4ef";canvas.style.backgroundColor=backgroundInput.value;const records=await CollageStore.list();document.querySelector('#count').textContent=`${records.length} saved object${records.length===1?'':'s'}`;for(const record of records)addPiece(record);canvasLoaded=true;queueTDState();renderTools();statusText(records.length?`Loaded ${records.length} saved objects.`:'No saved objects were found in this browser workspace.')}finally{loading=false}}
+document.querySelector('#select-tool').onclick=()=>{selected=null;renderTools();canvas.focus()};
+canvas.addEventListener('pointerdown',e=>{if(e.target===canvas){selected=null;renderTools()}});
+document.querySelector('#duplicate').addEventListener('click',async()=>{const p=find(selected);if(!p)return;const x=Math.max(0,Math.min(Math.max(0,180-p.w),p.x+8)),y=Math.max(0,Math.min(Math.max(0,230-p.h),p.y+8)),z=Math.max(0,...pieces.map(item=>item.z||0))+1,copy=await CollageStore.add(p.blob,{file:p.file,title:p.title,year:p.year,sourceFile:p.sourceFile,x,y,w:p.w,h:p.h,z});addPiece(copy);selected=copy.id;renderTools();statusText('Cutout duplicated.')});
+document.querySelector('#delete').addEventListener('click',async()=>{const p=find(selected);if(!p)return;p.el.remove();URL.revokeObjectURL(p.image.src);pieces=pieces.filter(x=>x!==p);await CollageStore.remove(p.id);selected=null;renderTools();queueTDState()});document.querySelector('#front').addEventListener('click',async()=>{const p=find(selected);if(!p)return;p.z=Math.max(0,...pieces.map(x=>x.z||0))+1;p.el.remove();canvas.append(p.el);await persist(p);pieces.sort((a,b)=>a.z-b.z);queueTDState()});document.querySelector('#back').addEventListener('click',async()=>{const p=find(selected);if(!p)return;p.z=Math.min(0,...pieces.map(x=>x.z||0))-1;p.el.remove();canvas.insertBefore(p.el,empty.nextSibling);await persist(p);pieces.sort((a,b)=>a.z-b.z);queueTDState()});
+async function resetCanvas(startNew) {
+  if (loading || savingCollage || !canvasLoaded) return;
+  const message = startNew
+    ? 'Start a new canvas? Any unsaved changes to the current canvas will be discarded.'
+    : 'Remove all objects from this canvas?';
+  if ((pieces.length || editingCollage || backgroundInput.value !== '#f6f4ef') && !confirm(message)) return;
+  try {
+    await CollageStore.clear();
+    for (const piece of pieces) {
+      piece.image.onload = null;
+      URL.revokeObjectURL(piece.image.src);
+      piece.el.remove();
+    }
+    pieces = [];
+    selected = drag = resizeDrag = null;
+    rememberCollage(null);
+    if (startNew) {
+      backgroundInput.value = '#f6f4ef';
+      canvas.style.backgroundColor = backgroundInput.value;
+      localStorage.removeItem('ars-collage-background');
+      stopAudio();
+    }
+    renderTools();
+    queueTDState();
+    statusText(startNew ? 'New canvas ready.' : 'Canvas cleared.');
+  } catch (error) {
+    statusText(error.message);
+  }
+}
+document.querySelector('#clear').onclick = () => resetCanvas(false);
+document.querySelector('#new-canvas').onclick = () => resetCanvas(true);
+const savedBackground=localStorage.getItem('ars-collage-background')||'#f6f4ef';backgroundInput.value=savedBackground;canvas.style.backgroundColor=savedBackground;backgroundInput.addEventListener('input',()=>{canvas.style.backgroundColor=backgroundInput.value;localStorage.setItem('ars-collage-background',backgroundInput.value);queueTDState()});
+function makeComposite(items,bg,width,height){return new Promise((resolve,reject)=>{const out=document.createElement('canvas');out.width=width;out.height=height;const ctx=out.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);let index=0;function next(){if(index>=items.length){out.toBlob(blob=>blob?resolve(blob):reject(new Error('Could not create the collage preview.')),'image/png');return}const p=items[index++],img=new Image();img.onload=()=>{ctx.drawImage(img,p.x/180*width,p.y/230*height,p.w/180*width,p.h/230*height);URL.revokeObjectURL(img.src);next()};img.onerror=()=>{URL.revokeObjectURL(img.src);reject(new Error('A cutout could not be loaded for saving.'))};img.src=URL.createObjectURL(p.blob)}next()})}
+const nameInput = document.querySelector('#gallery-name');
+const saveButton = document.querySelector('#save-current');
+const copyButton = document.querySelector('#save-copy');
+const galleryMessage = document.querySelector('#gallery-message');
+const editingKey = 'ars-collage-editing';
+let editingCollage = null;
+let savingCollage = false;
+
+function rememberCollage(collage) {
+  editingCollage = collage && { id: collage.id, name: collage.name, savedAt: collage.savedAt };
+  if (editingCollage) localStorage.setItem(editingKey, JSON.stringify(editingCollage));
+  else localStorage.removeItem(editingKey);
+  updateSaveControls();
+}
+
+function updateSaveControls() {
+  document.querySelector('#save-gallery').textContent = editingCollage ? 'Save changes' : 'Save collage';
+  saveButton.textContent = editingCollage ? 'Save changes' : 'Save current canvas';
+  saveButton.disabled = savingCollage || !pieces.length;
+  copyButton.hidden = !editingCollage;
+  copyButton.disabled = saveButton.disabled;
+}
+
+async function saveCurrent(target, name) {
+  if (savingCollage || !pieces.length) return;
+  savingCollage = true;
+  galleryList.inert = true;
+  updateSaveControls();
+  galleryMessage.textContent = 'Saving…';
+  try {
+    const background = backgroundInput.value;
+    const items = pieces.map(({id,blob,file,title,year,sourceFile,x,y,w,h,z,createdAt}) =>
+      ({id,blob,file,title,year,sourceFile,x,y,w,h,z,createdAt}));
+    const preview = await makeComposite(items, background, 540, 690);
+    const collage = await CollageStore.saveCollage({
+      id: target ? target.id : crypto.randomUUID(),
+      savedAt: Math.max(Date.now(), (target?.savedAt || 0) + 1),
+      name, background, preview, items
+    }, target?.savedAt);
+    rememberCollage(collage);
+    nameInput.value = name;
+    const message = (target ? 'Updated' : 'Saved') + ' “' + name + '”.';
+    galleryMessage.textContent = message;
+    statusText(message);
+    await renderGallery();
+  } catch (error) {
+    galleryMessage.textContent = error.message;
+  } finally {
+    savingCollage = false;
+    galleryList.inert = false;
+    updateSaveControls();
+  }
+}
+
+async function showGallery(focusName) {
+  await renderGallery();
+  nameInput.value = editingCollage?.name || 'Collage ' + new Date().toLocaleDateString();
+  galleryMessage.textContent = editingCollage ? 'Editing “' + editingCollage.name + '”.' : '';
+  updateSaveControls();
+  gallery.showModal();
+  if (focusName) nameInput.focus();
+}
+
+async function renderGallery() {
+  for (const url of galleryURLs) URL.revokeObjectURL(url);
+  galleryURLs = [];
+  galleryList.replaceChildren();
+  const saved = await CollageStore.listCollages();
+  for (const collage of saved) {
+    const card = document.createElement('article');
+    card.className = 'gallery-card';
+    const img = document.createElement('img');
+    img.alt = 'Preview of ' + collage.name;
+    img.src = URL.createObjectURL(collage.preview);
+    galleryURLs.push(img.src);
+    const name = document.createElement('strong');
+    name.textContent = collage.name;
+    const time = document.createElement('time');
+    time.textContent = new Date(collage.savedAt).toLocaleString();
+    const footer = document.createElement('footer');
+    const open = document.createElement('button');
+    open.textContent = 'Open to edit';
+    open.onclick = async () => {
+      if (pieces.length && !confirm('Replace the current canvas with this saved collage?')) return;
+      await CollageStore.replaceObjects(collage.items);
+      localStorage.setItem('ars-collage-background', collage.background || '#f6f4ef');
+      rememberCollage(collage);
+      await load();
+      gallery.close();
+      statusText('Editing “' + collage.name + '”.');
+    };
+    footer.append(open);
+    if (!editingCollage && pieces.length) {
+      const replace = document.createElement('button');
+      replace.textContent = 'Save canvas here';
+      replace.onclick = () => {
+        if (confirm('Update “' + collage.name + '” with the current canvas?')) saveCurrent(collage, collage.name);
+      };
+      footer.append(replace);
+    }
+    const remove = document.createElement('button');
+    remove.className = 'delete-saved';
+    remove.textContent = 'Delete';
+    remove.onclick = async () => {
+      if (!confirm('Delete “' + collage.name + '” from My gallery?')) return;
+      await CollageStore.deleteCollage(collage.id);
+      if (editingCollage?.id === collage.id) {
+        rememberCollage(null);
+        galleryMessage.textContent = 'Gallery entry deleted.';
+      }
+      await renderGallery();
+    };
+    footer.append(remove);
+    card.append(img, name, time, footer);
+    galleryList.append(card);
+  }
+}
+
+document.querySelector('#save-gallery').onclick = () => showGallery(true);
+document.querySelector('#open-gallery').onclick = () => showGallery(false);
+document.querySelector('#close-gallery').onclick = () => gallery.close();
+gallery.addEventListener('click', e => { if (e.target === gallery) gallery.close(); });
+saveButton.onclick = () => saveCurrent(editingCollage, nameInput.value.trim() || editingCollage?.name || 'Untitled collage');
+copyButton.onclick = () => {
+  const name = nameInput.value.trim();
+  saveCurrent(null, name && name !== editingCollage.name ? name : editingCollage.name + ' (copy)');
+};
+document.querySelector('#export').addEventListener('click',async()=>{try{statusText('Preparing print PNG?');const scale=300/25.4,blob=await makeComposite(pieces,backgroundInput.value,Math.round(180*scale),Math.round(230*scale)),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ars-electronica-collage-180x230mm.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);statusText('Exported a 300 px/in PNG.')}catch(error){statusText(error.message)}});
+</script><script src="td-media.js?v=5"></script></body></html>
